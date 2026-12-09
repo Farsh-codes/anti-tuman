@@ -1006,7 +1006,7 @@
             <span id="audioLabel">Музыка: выкл</span>
           </button>
           <span style="font-size:0.76rem;color:var(--text-muted);white-space:nowrap;">Громкость:</span>
-          <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="75" aria-label="Громкость breakcore" title="Громкость breakcore" />
+          <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="75" aria-label="Громкость музыки" title="Громкость музыки" />
           <span id="volumeLabel" class="volume-pct">75%</span>
           <div class="now-playing">Сейчас играет: <strong>Farsh — Pale Horizon</strong></div>
         </div>
@@ -1044,7 +1044,7 @@
 
         <div class="hero-actions">
           <button id="heroClearFogBtn" class="btn primary lg" type="button">Развеять туман</button>
-          <button id="heroSoundBtn" class="btn lg" type="button">Включить breakcore</button>
+          <button id="heroSoundBtn" class="btn lg" type="button">Музыка: выкл</button>
           <button id="heroCodeBtn" class="btn lg" type="button">Открытый код</button>
         </div>
         <p id="quotaHomeStatus" class="panel-hint" style="margin:10px 0 0; font-size:12px; opacity:.72;">Бесплатные разборы: проверяем остаток…</p>
@@ -1451,7 +1451,7 @@
     function syncAudio(on) {
       audioBtn.classList.toggle("audio-on", on);
       audioLabel.textContent = on ? "Музыка: вкл" : "Музыка: выкл";
-      heroSoundBtn.textContent = on ? "Выключить музыку" : "Включить музыку";
+      heroSoundBtn.textContent = on ? "Музыка: вкл" : "Музыка: выкл";
     }
 
     const initialVol = loadSavedVolume();
@@ -1466,7 +1466,7 @@
     audioBtn.addEventListener("click", () => syncAudio(lofiSound.toggle()));
     heroSoundBtn.addEventListener("click", () => syncAudio(lofiSound.toggle()));
 
-    // По умолчанию breakcore выключен при входе
+    // При входе музыка выключена
     syncAudio(false);
 
     function applyTheme(theme) {
