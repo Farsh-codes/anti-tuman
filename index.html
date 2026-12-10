@@ -28,6 +28,7 @@
     }
 
     body[data-theme="blue"] {
+      --photo-tint: rgba(55, 125, 220, 0.34);
       --bg-top: #0f1926;
       --bg-mid: #1a2d44;
       --bg-low: #2d4d73;
@@ -38,6 +39,7 @@
     }
 
     body[data-theme="green"] {
+      --photo-tint: rgba(45, 145, 85, 0.34);
       --bg-top: #101c16;
       --bg-mid: #1b3327;
       --bg-low: #2e5742;
@@ -48,6 +50,7 @@
     }
 
     body[data-theme="mint"] {
+      --photo-tint: rgba(45, 175, 150, 0.34);
       --bg-top: #0e1e1c;
       --bg-mid: #183834;
       --bg-low: #275e57;
@@ -58,6 +61,7 @@
     }
 
     body[data-theme="cyan"] {
+      --photo-tint: rgba(35, 155, 215, 0.34);
       --bg-top: #0e1c26;
       --bg-mid: #16364b;
       --bg-low: #235b80;
@@ -68,6 +72,7 @@
     }
 
     body[data-theme="gray"] {
+      --photo-tint: rgba(125, 135, 145, 0.12);
       --bg-top: #15171a;
       --bg-mid: #25292e;
       --bg-low: #3d434b;
@@ -78,6 +83,7 @@
     }
 
     body[data-theme="black"] {
+      --photo-tint: rgba(10, 12, 16, 0.34);
       --bg-top: #090a0c;
       --bg-mid: #121418;
       --bg-low: #20242b;
@@ -88,6 +94,7 @@
     }
 
     body[data-theme="pink"] {
+      --photo-tint: rgba(195, 75, 135, 0.34);
       --bg-top: #21121a;
       --bg-mid: #3c1f2f;
       --bg-low: #663450;
@@ -95,6 +102,28 @@
       --surface-alt: rgba(56, 30, 45, 0.84);
       --accent: #ffe0f0;
       --accent-ink: #1f0e18;
+    }
+
+    body[data-theme="purple"] {
+      --photo-tint: rgba(115, 80, 195, 0.38);
+      --bg-top: #171326;
+      --bg-mid: #2b2148;
+      --bg-low: #49366f;
+      --surface: rgba(35, 27, 55, 0.84);
+      --surface-alt: rgba(46, 36, 70, 0.86);
+      --accent: #e8ddff;
+      --accent-ink: #1a1230;
+    }
+
+    body[data-theme="amber"] {
+      --photo-tint: rgba(195, 130, 45, 0.36);
+      --bg-top: #21190f;
+      --bg-mid: #3d2c19;
+      --bg-low: #654624;
+      --surface: rgba(48, 36, 23, 0.84);
+      --surface-alt: rgba(62, 46, 28, 0.86);
+      --accent: #ffebc9;
+      --accent-ink: #26190b;
     }
 
     * {
@@ -137,6 +166,17 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, rgba(7, 10, 14, 0.34), rgba(7, 10, 14, 0.48)), url("mountains-fog.jpg") center center / cover no-repeat;
+    }
+
+    .scene-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--photo-tint, rgba(125, 135, 145, 0.12));
+      mix-blend-mode: color;
+      opacity: 0.9;
+      pointer-events: none;
+      transition: background 0.45s ease;
     }
 
     .mountain-svg {
@@ -241,16 +281,28 @@
       gap: 10px;
     }
 
-    .theme-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 8px;
-      border-radius: var(--radius-md);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+    .theme-picker { position: relative; z-index: 30; }
+    .theme-menu-toggle {
+      appearance: none; display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 11px; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); background: var(--surface-alt);
+      color: var(--text-main); font: inherit; font-size: 0.82rem; cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
     }
+    .theme-menu-toggle:hover { border-color: var(--accent); }
+    .theme-menu-toggle .theme-label { margin: 0; }
+    .theme-menu-toggle strong { font-weight: 600; }
+    .theme-chevron { color: var(--text-muted); margin-left: 2px; }
+    .theme-menu {
+      display: none; position: absolute; top: calc(100% + 7px); left: 0;
+      min-width: 190px; max-height: min(62vh, 330px); overflow-y: auto;
+      padding: 6px; flex-direction: column; gap: 3px;
+      border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      background: var(--surface-alt); -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px); box-shadow: var(--shadow);
+    }
+    .theme-picker.open .theme-menu { display: flex; }
+
 
     .theme-label {
       font-size: 0.8rem;
@@ -264,12 +316,14 @@
       background: var(--surface);
       color: var(--text-muted);
       font-size: 0.78rem;
-      padding: 4px 9px;
-      border-radius: 999px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
+      text-align: left;
       transition: all var(--transition);
     }
 
@@ -364,6 +418,7 @@
     }
 
     .now-playing {
+      display: none;
       flex-basis: 100%;
       font-size: .78rem;
       color: var(--text-muted);
@@ -372,6 +427,7 @@
       border-radius: var(--radius-sm);
       background: var(--surface-alt);
     }
+    .now-playing.is-visible { display: block; }
     .now-playing strong { color: var(--text-main); font-weight: 600; }
 
     .volume-slider {
@@ -1004,15 +1060,24 @@
       </button>
 
       <div class="controls-bar">
-        <div class="theme-group" role="group" aria-label="Цвет сайта">
-          <span class="theme-label">Цвет:</span>
-          <button class="theme-chip" data-theme="blue" type="button"><span class="swatch-dot" style="background:#4b89dc;"></span>Синий</button>
-          <button class="theme-chip" data-theme="green" type="button"><span class="swatch-dot" style="background:#3da36b;"></span>Зелёный</button>
-          <button class="theme-chip" data-theme="mint" type="button"><span class="swatch-dot" style="background:#38b2a3;"></span>Мятно-зелёный</button>
-          <button class="theme-chip" data-theme="cyan" type="button"><span class="swatch-dot" style="background:#29b6f6;"></span>Ярко-голубой</button>
-          <button class="theme-chip active" data-theme="gray" type="button"><span class="swatch-dot" style="background:#8b95a1;"></span>Серый</button>
-          <button class="theme-chip" data-theme="black" type="button"><span class="swatch-dot" style="background:#252930;"></span>Чёрный</button>
-          <button class="theme-chip" data-theme="pink" type="button"><span class="swatch-dot" style="background:#e56ba9;"></span>Розовый</button>
+        <div class="theme-picker" id="themePicker">
+          <button class="theme-menu-toggle" id="themeMenuToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu">
+            <span class="theme-label">Тема:</span>
+            <span class="swatch-dot" id="themeMenuSwatch" style="background:#8b95a1;"></span>
+            <strong id="themeMenuCurrent">Серый</strong>
+            <span class="theme-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="theme-menu" id="themeMenu" role="group" aria-label="Выбор цветовой темы">
+            <button class="theme-chip" data-theme="blue" data-label="Синий" type="button"><span class="swatch-dot" style="background:#4b89dc;"></span>Синий</button>
+            <button class="theme-chip" data-theme="green" data-label="Зелёный" type="button"><span class="swatch-dot" style="background:#3da36b;"></span>Зелёный</button>
+            <button class="theme-chip" data-theme="mint" data-label="Мятно-зелёный" type="button"><span class="swatch-dot" style="background:#38b2a3;"></span>Мятно-зелёный</button>
+            <button class="theme-chip" data-theme="cyan" data-label="Ярко-голубой" type="button"><span class="swatch-dot" style="background:#29b6f6;"></span>Ярко-голубой</button>
+            <button class="theme-chip" data-theme="gray" data-label="Серый" type="button"><span class="swatch-dot" style="background:#8b95a1;"></span>Серый</button>
+            <button class="theme-chip" data-theme="black" data-label="Чёрный" type="button"><span class="swatch-dot" style="background:#252930;"></span>Чёрный</button>
+            <button class="theme-chip" data-theme="pink" data-label="Розовый" type="button"><span class="swatch-dot" style="background:#e56ba9;"></span>Розовый</button>
+            <button class="theme-chip" data-theme="purple" data-label="Фиолетовый" type="button"><span class="swatch-dot" style="background:#8b6bd6;"></span>Фиолетовый</button>
+            <button class="theme-chip" data-theme="amber" data-label="Янтарный" type="button"><span class="swatch-dot" style="background:#d69a45;"></span>Янтарный</button>
+          </div>
         </div>
 
         <div class="audio-control-group">
@@ -1466,6 +1531,7 @@
       audioBtn.classList.toggle("audio-on", on);
       audioLabel.textContent = on ? "Музыка: вкл" : "Музыка: выкл";
       heroSoundBtn.textContent = on ? "Музыка: вкл" : "Музыка: выкл";
+      document.querySelector(".now-playing")?.classList.toggle("is-visible", on);
     }
 
     const initialVol = loadSavedVolume();
@@ -1483,13 +1549,41 @@
     // При входе музыка выключена
     syncAudio(false);
 
+    const themePicker = document.getElementById("themePicker");
+    const themeMenuToggle = document.getElementById("themeMenuToggle");
+    const themeMenuCurrent = document.getElementById("themeMenuCurrent");
+    const themeMenuSwatch = document.getElementById("themeMenuSwatch");
+
+    function closeThemeMenu() {
+      themePicker.classList.remove("open");
+      themeMenuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    themeMenuToggle.addEventListener("click", () => {
+      const open = themePicker.classList.toggle("open");
+      themeMenuToggle.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (event) => {
+      if (!themePicker.contains(event.target)) closeThemeMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeThemeMenu();
+    });
+
     function applyTheme(theme) {
-      const validThemes = ["blue", "green", "mint", "cyan", "gray", "black", "pink"];
+      const validThemes = ["blue", "green", "mint", "cyan", "gray", "black", "pink", "purple", "amber"];
       const chosen = validThemes.includes(theme) ? theme : "gray";
       document.body.setAttribute("data-theme", chosen);
       document.querySelectorAll(".theme-chip").forEach((c) => {
-        c.classList.toggle("active", c.dataset.theme === chosen);
+        const active = c.dataset.theme === chosen;
+        c.classList.toggle("active", active);
+        c.setAttribute("aria-pressed", String(active));
+        if (active) {
+          themeMenuCurrent.textContent = c.dataset.label || c.textContent.trim();
+          themeMenuSwatch.style.background = c.querySelector(".swatch-dot")?.style.background || "#8b95a1";
+        }
       });
+      closeThemeMenu();
       try {
         localStorage.setItem(THEME_KEY, chosen);
       } catch {}
